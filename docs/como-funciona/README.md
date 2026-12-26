@@ -15,4 +15,4 @@ Status de cada arquivo:
 
 | Card | Arquivo | Status |
 |---|---|---|
-| F1.1 Gerador de link | [F1.1-gerador-de-link.md](F1.1-gerador-de-link.md) | Proposta |
+| F1.1 Gerador de link | [F1.1-gerador-de-link.md](F1.1-gerador-de-link.md) | Implementado |
