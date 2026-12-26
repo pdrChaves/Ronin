@@ -1,0 +1,22 @@
+{
+  "name": "ronin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ronin: publicação automática de ofertas com link de afiliado em canais de mensagens.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "link": "tsx --env-file=.env scripts/gerar-link.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

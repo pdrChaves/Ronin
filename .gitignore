@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+
+# Segredos e sessões: nunca entram no repositório (ele é público)
+.env
+.env.*
+!.env.example
+auth_info*/
+*.pem
