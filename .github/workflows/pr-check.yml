@@ -1,0 +1,61 @@
+# Confere o padrão do PR: nome da branch e título (o título vira o commit em main no squash merge).
+# Título e branch são texto de quem abriu o PR: entram por variável de ambiente, nunca direto
+# no script, para não virarem comando.
+name: Padrão do PR
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  padrao:
+    name: Branch e título
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Nome da branch
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          padrao='^(feature|fix|docs|refactor|test|chore|ci)/[a-z0-9]+(-[a-z0-9]+)*$'
+          if [[ ! "$BRANCH" =~ $padrao ]]; then
+            echo "::error::Branch \"$BRANCH\" fora do padrão tipo/descricao-curta. Ex.: feature/f1-2-coleta-de-dados"
+            exit 1
+          fi
+          echo "Branch ok: $BRANCH"
+
+      - name: Título (Conventional Commits)
+        env:
+          TITULO: ${{ github.event.pull_request.title }}
+        run: |
+          padrao='^(feat|fix|docs|refactor|test|chore|ci)(\([a-z0-9.-]+\))?!?: .+'
+          if [[ ! "$TITULO" =~ $padrao ]]; then
+            echo "::error::Título \"$TITULO\" fora do padrão tipo(escopo): descrição. Ex.: feat(links): gerador de link de afiliado"
+            exit 1
+          fi
+          echo "Título ok: $TITULO"
+
+  documentacao:
+    name: Aviso de documentação
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Só avisa, não bloqueia: nem toda mudança em src/ muda como o sistema funciona.
+      - name: src/ mudou sem docs?
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          alterados=$(git diff --name-only "$BASE_SHA...$HEAD_SHA")
+          if grep -q '^src/' <<< "$alterados" && ! grep -qE '^(docs/|AGENTS\.md$|README\.md$)' <<< "$alterados"; then
+            echo "::warning::Este PR muda src/ sem mexer em docs/, AGENTS.md ou README.md. Se mudou como algo funciona, atualize a documentação."
+          else
+            echo "Documentação ok."
+          fi
