@@ -11,7 +11,8 @@
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "link": "tsx --env-file=.env scripts/gerar-link.ts"
+    "link": "tsx --env-file=.env scripts/gerar-link.ts",
+    "produto": "tsx --env-file=.env scripts/produto.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

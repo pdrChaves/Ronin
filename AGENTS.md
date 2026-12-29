@@ -16,6 +16,7 @@ Estado atual e próximos passos: `docs/arquitetura.md` (seção "Módulos").
 | `npm run typecheck` | confere os tipos |
 | `npm test` | roda os testes (Vitest) |
 | `npm run link -- "<url>"` | gera o link de afiliado com a rede real (precisa do `.env`) |
+| `npm run produto -- --link "<url>" [--titulo "<título>"] [--imagem "<url>"] [--baixar]` | monta o produto pela fonte manual, com a rede real; sem `--titulo`, mostra a sugestão de título |
 
 Rode `typecheck` e `test` antes de considerar qualquer mudança pronta. É o que o CI exige.
 
@@ -23,6 +24,7 @@ Rode `typecheck` e `test` antes de considerar qualquer mudança pronta. É o que
 ```
 src/config.ts        leitura do .env
 src/links/           link da Amazon → ASIN → link com a tag de afiliado
+src/produtos/        dados do produto (título, foto) e as fontes trocáveis (manual, API)
 scripts/             testes manuais com a rede real
 tests/               testes automatizados, espelhando src/
 docs/arquitetura.md  visão geral, módulos e fluxo

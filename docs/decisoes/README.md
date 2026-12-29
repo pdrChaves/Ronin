@@ -17,3 +17,5 @@ Cada arquivo registra uma decisão: o contexto, o que foi decidido e as consequ�
 | 0011 | [Repositório público](0011-repositorio-publico.md) | 2026-12-25 |
 | 0012 | [Documentação essencial no repositório](0012-documentacao-essencial-no-repositorio.md) | 2026-12-25 |
 | 0013 | [Sem backup do código por commit automático](0013-sem-backup-por-commit-automatico.md) | 2026-12-25 |
+| 0014 | [Preço no post: Temporário sem preço, Final com preço da API](0014-preco-no-post.md) | 2026-12-26 |
+| 0015 | [Foto do produto pela URL da Amazon, baixada só no envio](0015-foto-do-produto.md) | 2026-12-28 |

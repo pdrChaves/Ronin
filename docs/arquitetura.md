@@ -15,7 +15,7 @@ O modo Final detecta a perda de acesso à API, volta para o Temporário e avisa.
 ```
 fonte (painel ou Creators API)
   → links: ASIN + link de afiliado               src/links
-  → dados do produto: título, preço, imagem      (planejado)
+  → dados do produto: título e foto             src/produtos
   → texto do post: Claude API                    (planejado)
   → fila e agendamento: pg-boss                  (planejado)
   → canais: WhatsApp (Baileys), Telegram (grammY) (planejado)
@@ -26,7 +26,7 @@ fonte (painel ou Creators API)
 |---|---|---|---|
 | `src/config.ts` | pronto | lê e valida o `.env` | — |
 | `src/links` | pronto | qualquer link de produto da Amazon Brasil vira `https://www.amazon.com.br/dp/{ASIN}?tag={TAG}` | [F1.1](como-funciona/F1.1-gerador-de-link.md) |
-| dados do produto | planejado | título, preço, imagem e disponibilidade | — |
+| `src/produtos` | pronto (fonte manual) | título e foto informados à mão; sem preço no modo Temporário. A fonte da Creators API entra com o mesmo contrato | [F1.3](como-funciona/F1.3-dados-do-produto.md) |
 | texto | planejado | legenda do post com saída estruturada | — |
 | fila | planejado | agenda envios e evita repetir produto | — |
 | canais | planejado | interface `Canal` com uma implementação por app | [ADR 0003](decisoes/0003-whatsapp-com-baileys-direto.md) |
