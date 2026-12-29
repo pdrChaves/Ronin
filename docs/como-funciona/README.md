@@ -16,3 +16,4 @@ Status de cada arquivo:
 | Card | Arquivo | Status |
 |---|---|---|
 | F1.1 Gerador de link | [F1.1-gerador-de-link.md](F1.1-gerador-de-link.md) | Implementado |
+| F1.3 Dados do produto | [F1.3-dados-do-produto.md](F1.3-dados-do-produto.md) | Implementado |
