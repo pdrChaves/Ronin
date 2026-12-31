@@ -5,19 +5,27 @@
   "description": "Ronin: publicação automática de ofertas com link de afiliado em canais de mensagens.",
   "type": "module",
   "engines": {
-    "node": ">=20.6"
+    "node": ">=22.12"
   },
   "scripts": {
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "link": "tsx --env-file=.env scripts/gerar-link.ts",
-    "produto": "tsx --env-file=.env scripts/produto.ts"
+    "produto": "tsx --env-file=.env scripts/produto.ts",
+    "dev:servidor": "tsx watch --env-file=.env src/servidor/iniciar.ts",
+    "senha": "tsx scripts/senha.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.10"
   }
 }

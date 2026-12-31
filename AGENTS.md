@@ -17,6 +17,8 @@ Estado atual e próximos passos: `docs/arquitetura.md` (seção "Módulos").
 | `npm test` | roda os testes (Vitest) |
 | `npm run link -- "<url>"` | gera o link de afiliado com a rede real (precisa do `.env`) |
 | `npm run produto -- --link "<url>" [--titulo "<título>"] [--imagem "<url>"] [--baixar]` | monta o produto pela fonte manual, com a rede real; sem `--titulo`, mostra a sugestão de título |
+| `npm run senha` | gera `PAINEL_SENHA_HASH` e `SESSAO_SEGREDO` para o `.env` |
+| `npm run dev:servidor` | sobe o servidor do painel com recarga automática (precisa do `.env`) |
 
 Rode `typecheck` e `test` antes de considerar qualquer mudança pronta. É o que o CI exige.
 
@@ -25,6 +27,7 @@ Rode `typecheck` e `test` antes de considerar qualquer mudança pronta. É o que
 src/config.ts        leitura do .env
 src/links/           link da Amazon → ASIN → link com a tag de afiliado
 src/produtos/        dados do produto (título, foto) e as fontes trocáveis (manual, API)
+src/servidor/        servidor do painel (Fastify): login, sessão e rotas /api
 scripts/             testes manuais com a rede real
 tests/               testes automatizados, espelhando src/
 docs/arquitetura.md  visão geral, módulos e fluxo
@@ -39,6 +42,7 @@ docs/como-funciona/  explicação didática de cada parte
 4. **Nunca baixar a página de produto da Amazon** no fluxo automático (captcha e bloqueio). Links curtos são resolvidos só pelo cabeçalho `Location`.
 5. **O número pessoal do dono nunca é conectado à automação.** Só o número dedicado do bot.
 6. **Não commitar sessão do WhatsApp** (`auth_info*/`) nem certificados (`*.pem`).
+7. **Toda rota nova em `/api` exige sessão** por padrão. Rota pública só entrando na lista `ROTAS_PUBLICAS` de `src/servidor/app.ts`, com motivo.
 
 ## Código
 - TypeScript estrito, ESM. Imports relativos com extensão `.js` (`import { x } from "./x.js"`).
