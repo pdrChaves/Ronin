@@ -30,7 +30,8 @@ fonte (painel ou Creators API)
 | texto | planejado | legenda do post com saída estruturada | — |
 | fila | planejado | agenda envios e evita repetir produto | — |
 | canais | planejado | interface `Canal` com uma implementação por app | [ADR 0003](decisoes/0003-whatsapp-com-baileys-direto.md) |
-| painel | planejado | React + Vite servido pelo backend | — |
+| `src/servidor` | pronto (base) | Fastify: login com senha única, sessão por cookie assinado, rotas `/api` protegidas e entrega da tela compilada | [F1.7](como-funciona/F1.7-painel-base.md) |
+| painel (tela) | planejado | React + Vite servido pelo backend | — |
 
 ## Onde roda
 Na Fase 1, num notebook ligado 24/7, com Docker Compose. Ele migra para uma VPS quando houver retorno ([ADR 0007](decisoes/0007-fase-1-no-notebook.md)). O Compose é o mesmo nos dois lugares.
