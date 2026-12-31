@@ -1,0 +1,284 @@
+/*
+ * Estilos do painel. CSS próprio, sem framework (decisão do F1.7).
+ * Pensado primeiro para o celular; a partir de 768px o menu sobe para o topo.
+ * Cores em variáveis, com tema claro e escuro seguindo o sistema.
+ */
+
+:root {
+  --fundo: #f6f6f4;
+  --superficie: #ffffff;
+  --texto: #1c1c1a;
+  --texto-suave: #5f5f5a;
+  --borda: #e2e2dd;
+  --destaque: #b91c1c;
+  --destaque-texto: #ffffff;
+  --destaque-suave: #fbe9e9;
+  --erro: #b42318;
+  --raio: 12px;
+  --espaco: 16px;
+  --altura-menu: 64px;
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.04);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #141413;
+    --superficie: #1e1e1c;
+    --texto: #ededea;
+    --texto-suave: #a3a39d;
+    --borda: #33332f;
+    --destaque: #ef4444;
+    --destaque-texto: #1a0606;
+    --destaque-suave: #3a1515;
+    --erro: #fda29b;
+    --sombra: none;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: 0 0 var(--espaco);
+}
+
+:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* ---------- Estrutura ---------- */
+
+.painel {
+  min-height: 100dvh;
+}
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco);
+  padding: 12px var(--espaco);
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+
+.marca {
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  color: var(--destaque);
+}
+
+.conteudo {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--espaco);
+  /* Espaço para o menu fixo embaixo, no celular. */
+  padding-bottom: calc(var(--altura-menu) + var(--espaco) + env(safe-area-inset-bottom));
+}
+
+/* ---------- Menu: embaixo no celular ---------- */
+
+.menu {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: calc(var(--altura-menu) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--superficie);
+  border-top: 1px solid var(--borda);
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.menu-icone {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.menu-item.active {
+  color: var(--destaque);
+  font-weight: 600;
+}
+
+/* ---------- Menu: no topo a partir de 768px ---------- */
+
+@media (min-width: 768px) {
+  .menu {
+    position: static;
+    display: flex;
+    gap: 4px;
+    height: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .menu-item {
+    flex-direction: row;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.9375rem;
+  }
+
+  .menu-item:hover {
+    background: var(--fundo);
+  }
+
+  .menu-item.active {
+    background: var(--destaque-suave);
+  }
+
+  .menu-icone {
+    font-size: 1rem;
+  }
+
+  .conteudo {
+    padding: calc(var(--espaco) * 2) var(--espaco);
+  }
+}
+
+/* ---------- Componentes ---------- */
+
+.cartao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: calc(var(--espaco) * 1.25);
+  box-shadow: var(--sombra);
+}
+
+.vazio {
+  color: var(--texto-suave);
+}
+
+.vazio p {
+  margin: 0 0 8px;
+}
+
+.nota {
+  font-size: 0.875rem;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--destaque);
+  color: var(--destaque-texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.botao-discreto {
+  min-height: 36px;
+  padding: 0 12px;
+  background: none;
+  color: var(--texto-suave);
+  border: 1px solid var(--borda);
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--fundo);
+  color: var(--texto);
+  /* 16px evita o zoom automático do iPhone ao focar o campo. */
+  font: inherit;
+  font-size: 16px;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--erro);
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.erro {
+  margin: 0;
+  color: var(--erro);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Login e telas de espera ---------- */
+
+.centro {
+  display: grid;
+  place-items: center;
+  gap: var(--espaco);
+  min-height: 100dvh;
+  padding: var(--espaco);
+  text-align: center;
+}
+
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  text-align: left;
+}
+
+.login .marca {
+  font-size: 1.75rem;
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.carregando {
+  padding: calc(var(--espaco) * 2);
+  text-align: center;
+  color: var(--texto-suave);
+}

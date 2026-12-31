@@ -23,6 +23,9 @@ Preencha o `.env`. Ele nunca vai para o git.
 | `npm test` | roda os testes |
 | `npm run typecheck` | confere os tipos |
 | `npm run link -- "<link>"` | gera o link de afiliado a partir de um link de produto, com a rede real |
+| `npm run senha` | gera a senha do painel para o `.env` |
+| `npm run dev` | painel em desenvolvimento: http://localhost:5173 |
+| `docker compose up -d --build` | painel em produção, em container |
 
 ## Contribuindo
 Tudo entra em `main` por PR, com o CI verde. Padrão de branches, commits e PRs: [`AGENTS.md`](AGENTS.md#git-e-prs).
