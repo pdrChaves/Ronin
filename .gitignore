@@ -8,3 +8,6 @@ dist/
 !.env.example
 auth_info*/
 *.pem
+
+# Pasta de passagem: arquivos que o agente entrega para .github e a descrição de PR (pr.md)
+_github/

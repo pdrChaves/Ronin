@@ -17,4 +17,4 @@ Status de cada arquivo:
 |---|---|---|
 | F1.1 Gerador de link | [F1.1-gerador-de-link.md](F1.1-gerador-de-link.md) | Implementado |
 | F1.3 Dados do produto | [F1.3-dados-do-produto.md](F1.3-dados-do-produto.md) | Implementado |
-| F1.7 Painel: base | [F1.7-painel-base.md](F1.7-painel-base.md) | Em andamento (servidor e login prontos) |
+| F1.7 Painel: base | [F1.7-painel-base.md](F1.7-painel-base.md) | Implementado |

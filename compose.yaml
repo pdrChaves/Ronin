@@ -1,0 +1,18 @@
+# Ronin no notebook (Fase 1) e, depois, na VPS: o mesmo arquivo nos dois.
+# Subir:   docker compose up -d --build
+# Parar:   docker compose down
+# Logs:    docker compose logs -f app
+services:
+  app:
+    build: .
+    image: ronin-app
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORTA: "3000"
+    # Só este computador alcança a porta. Para abrir nos seus aparelhos, use o
+    # Tailscale Serve (docs/como-funciona/F1.7-painel-base.md).
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped

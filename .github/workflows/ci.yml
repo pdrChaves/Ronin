@@ -30,3 +30,6 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      # Compila a tela e o servidor como a imagem do Docker faz: pega erros que
+      # tipos e testes não pegam (import de arquivo inexistente, config do Vite).
+      - run: npm run build

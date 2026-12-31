@@ -20,3 +20,4 @@ Cada arquivo registra uma decisão: o contexto, o que foi decidido e as consequ�
 | 0014 | [Preço no post: Temporário sem preço, Final com preço da API](0014-preco-no-post.md) | 2026-12-26 |
 | 0015 | [Foto do produto pela URL da Amazon, baixada só no envio](0015-foto-do-produto.md) | 2026-12-28 |
 | 0016 | [Login do painel com senha única e acesso pelo Tailscale Serve](0016-login-senha-unica-e-tailscale.md) | 2026-12-31 |
+| 0017 | [CSS próprio na tela do painel](0017-css-proprio.md) | 2026-12-31 |

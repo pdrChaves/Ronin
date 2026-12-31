@@ -18,9 +18,13 @@ Estado atual e próximos passos: `docs/arquitetura.md` (seção "Módulos").
 | `npm run link -- "<url>"` | gera o link de afiliado com a rede real (precisa do `.env`) |
 | `npm run produto -- --link "<url>" [--titulo "<título>"] [--imagem "<url>"] [--baixar]` | monta o produto pela fonte manual, com a rede real; sem `--titulo`, mostra a sugestão de título |
 | `npm run senha` | gera `PAINEL_SENHA_HASH` e `SESSAO_SEGREDO` para o `.env` |
-| `npm run dev:servidor` | sobe o servidor do painel com recarga automática (precisa do `.env`) |
+| `npm run dev` | sobe servidor (porta 3000) e tela (Vite, porta 5173) com recarga automática; abra http://localhost:5173 |
+| `npm run dev:servidor` | só o servidor do painel |
+| `npm run build` | compila a tela (`dist/web`) e o servidor (`dist/app`) |
+| `npm start` | roda o que foi compilado (precisa do `.env`) |
+| `docker compose up -d --build` | sobe o painel em container (produção no notebook) |
 
-Rode `typecheck` e `test` antes de considerar qualquer mudança pronta. É o que o CI exige.
+Rode `typecheck` e `test` antes de considerar qualquer mudança pronta. É o que o CI exige. Mexeu na tela ou no servidor? Rode também `npm run build`.
 
 ## Estrutura
 ```
@@ -28,6 +32,7 @@ src/config.ts        leitura do .env
 src/links/           link da Amazon → ASIN → link com a tag de afiliado
 src/produtos/        dados do produto (título, foto) e as fontes trocáveis (manual, API)
 src/servidor/        servidor do painel (Fastify): login, sessão e rotas /api
+web/                 tela do painel (React + Vite + React Router), CSS próprio em web/src/estilos.css
 scripts/             testes manuais com a rede real
 tests/               testes automatizados, espelhando src/
 docs/arquitetura.md  visão geral, módulos e fluxo
@@ -51,12 +56,15 @@ docs/como-funciona/  explicação didática de cada parte
 - Comentários explicam a intenção e as armadilhas, não repetem o código.
 - Rede e relógio entram por parâmetro (ex.: `opcoes.fetch`), para os testes não dependerem da internet.
 - Situação esperada (link ruim, produto sem estoque) volta como resultado `{ ok: false, ... }`. Exceção fica para erro de programa ou de configuração.
+- Tela: CSS próprio com as variáveis de `web/src/estilos.css`, sem framework de CSS. Nada de `style={{...}}`: a Content-Security-Policy do servidor bloqueia estilo inline.
 
 ## Git e PRs
 - `main` é protegida: tudo entra por PR, com CI verde e squash merge.
 - Branch: `tipo/descricao-curta`, kebab-case, sem acento. Tipos: `feature`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`. Com card do Trello, comece pelo código: `feature/f1-2-coleta-de-dados`.
 - Título do PR em Conventional Commits, em português: `feat(links): trata página intermediária do a.co`. Ele vira o commit em `main`.
 - Um PR por card, ou por parte coerente de um card.
+- **Descrição do PR:** quem prepara o PR escreve a descrição em `_github/pr.md`, seguindo `.github/pull_request_template.md` com tudo preenchido (o que muda, card, como testar, checklist). O dono abre o PR com `gh pr create --title "<título>" --body-file _github/pr.md`.
+- **Arquivos de `.github/`:** agentes que não conseguem gravar em `.github/` entregam em `_github/` (fora do git), e o dono revisa e copia.
 
 ## Documentação
 Documente só o que não dá para deduzir lendo o código:
