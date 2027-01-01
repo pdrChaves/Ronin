@@ -17,8 +17,13 @@ describe("senha do painel", () => {
     expect(a).not.toBe(b);
   });
 
-  it("recusa senha curta", async () => {
-    await expect(gerarHashSenha("curta")).rejects.toThrow(/12 caracteres/);
+  it("recusa senha com menos de 8 caracteres", async () => {
+    await expect(gerarHashSenha("1234567")).rejects.toThrow(/8 caracteres/);
+  });
+
+  it("aceita senha com exatamente 8 caracteres", async () => {
+    const hash = await gerarHashSenha("abcd1234");
+    expect(await conferirSenha("abcd1234", hash)).toBe(true);
   });
 
   it.each(["", "texto", "bcrypt:1:2:3:a:b", "scrypt:x:8:1:c2Fs:aGFzaA==", "scrypt:16384:8:1:c2Fs:", "scrypt$16384$8$1$c2Fs$aGFzaA=="])(
