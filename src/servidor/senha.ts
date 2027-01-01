@@ -21,8 +21,12 @@ const TAMANHO_SAL = 16;
 /** scrypt recusa N alto sem aumentar o limite de memória. */
 const MEMORIA_MAX = 128 * 1024 * 1024;
 
-/** Senha mínima aceita na geração do hash. */
-export const SENHA_MIN = 12;
+/**
+ * Senha mínima aceita na geração do hash. 8 basta porque o painel só é
+ * alcançável pelo Tailscale e o login aceita 5 tentativas a cada 15 minutos
+ * (ADR 0016). Se o painel ficar exposto fora do Tailscale, rever este valor.
+ */
+export const SENHA_MIN = 8;
 
 /** Gera o hash de uma senha nova. Recusa senha curta. */
 export async function gerarHashSenha(senha: string): Promise<string> {

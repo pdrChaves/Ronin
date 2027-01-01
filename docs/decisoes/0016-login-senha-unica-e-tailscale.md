@@ -18,5 +18,6 @@ O painel do modo Temporário tem um único usuário (o dono do projeto) e roda n
 - Sem banco de usuários e sem dependência nativa (nada para compilar no Windows).
 - Sem autenticação em duas etapas; a proteção principal é o painel não estar na internet.
 - Não dá para derrubar uma sessão específica: trocar o `SESSAO_SEGREDO` derruba todas.
+- Senha mínima de 8 caracteres (antes 12, reduzida em 2027-01-01). Basta porque só os aparelhos do Tailscale chegam ao login e ele aceita 5 tentativas a cada 15 minutos. Vale mais a senha não ser usada em outro serviço do que ser longa. **Se o painel ficar exposto fora do Tailscale, voltar a exigir senha mais longa.**
 - Senha esquecida: gerar outro hash com `npm run senha`.
 - Na VPS, o Tailscale continua funcionando igual; o Caddy só entra se o painel precisar ficar fora do Tailscale.
